@@ -1,0 +1,21 @@
+# Launcher local do Windows (criado pelo usuário; não publicar)
+*.bat
+
+# Test fixtures and generated reports may contain personal attendance data.
+/testdata/
+/test-output/
+
+# Local backups and exports
+/backup*.json
+/controle-horas*.json
+/controle-horas*.csv
+/controle-horas*.xlsx
+/relatorio*.pdf
+
+# Python test cache
+__pycache__/
+*.py[cod]
+
+# Windows metadata
+Thumbs.db
+Desktop.ini

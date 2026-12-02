@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>Controle de Horas RM</title>
+<link rel="icon" href="assets/logo-rm.png">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+
+<!-- Ícones SVG locais (traço 1,75 · estilo linha) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
+<symbol id="i-report" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 17v-3M12 17v-5M15 17v-2"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path d="M5 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M15 9h3a1 1 0 0 1 1 1v11M3 21h18M8.5 8h3M8.5 12h3M8.5 16h3"/></symbol>
+<symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2.2-2.5 3.9M12 17.2h.01"/></symbol>
+<symbol id="i-punch" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.5l2.5 1.5M10 2.5h4M12 2.5V6"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 19.5h16"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 10l5-5 5 5M4 19.5h16"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
+<symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7h15a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2h11v3"/><circle cx="16" cy="14" r="1.2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M20 12a8 8 0 1 1-2.3-5.6L20 9"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l4-4-4-4M14 12H3"/></symbol>
+</defs></svg>
+
+<div class="shell">
+  <aside class="side" aria-label="Menu lateral">
+    <div class="brand">
+      <img src="assets/logo-rm.png" alt="Logo RM" width="40" height="36">
+      <div class="brand-text"><b>Controle de Horas</b><small>Controle PJ · <span class="version">v1.0</span></small></div>
+    </div>
+    <nav id="nav" aria-label="Navegação principal">
+      <p class="nav-group">Operação</p>
+      <button data-view="home" class="active" title="Hoje"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Hoje</span></button>
+      <button data-view="records" title="Registros"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span>Registros</span></button>
+      <button data-view="reports" title="Relatório mensal"><svg class="ic" aria-hidden="true"><use href="#i-report"/></svg><span>Relatório mensal</span></button>
+      <p class="nav-group">Gestão</p>
+      <button data-view="company" title="Empresa"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg><span>Empresa</span></button>
+      <button data-view="transfer" title="Dados e backup"><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg><span>Dados e backup</span></button>
+      <button data-view="settings" title="Ajustes"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><span>Ajustes</span></button>
+      <button data-view="help" title="Ajuda e links"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>Ajuda e links</span></button>
+    </nav>
+    <button id="collapse" class="collapse" type="button" aria-label="Recolher menu lateral" title="Recolher menu"><svg class="ic" aria-hidden="true"><use href="#i-panel"/></svg><span>Recolher menu</span></button>
+  </aside>
+
+  <main id="main" tabindex="-1">
+    <header class="topbar">
+      <div class="title"><h1 id="pageTitle">Hoje</h1><p id="dateLabel"></p></div>
+      <div class="h-actions">
+        <button id="headerPunch" class="btn primary sm" data-for="home" hidden aria-label="Bater ponto" title="Bater ponto (P)"><svg class="ic" aria-hidden="true"><use href="#i-punch"/></svg><span>Bater ponto</span></button>
+        <button id="manual" class="btn primary sm" data-for="records" hidden aria-label="Novo registro" title="Novo registro (N)"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Novo registro</span></button>
+        <button id="printBtn" class="btn primary sm" data-for="reports" hidden aria-label="Gerar PDF" title="Gerar PDF"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg><span>Gerar PDF</span></button>
+        <button id="theme" class="icon-btn" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema"><svg class="ic t-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic t-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      </div>
+    </header>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- ===== Hoje ===== -->
+    <section id="home" class="view active" aria-labelledby="pageTitle">
+      <article class="hero">
+        <div class="hero-main">
+          <div class="hero-text"><em class="eyebrow">Jornada de hoje</em><h2 id="greet">Bom dia</h2><p id="dayState"></p></div>
+          <div class="hero-clock"><strong id="clock">00:00:00</strong><small id="schedule"></small></div>
+          <button id="mainPunch" class="punch" type="button"><svg class="ic" aria-hidden="true"><use href="#i-punch"/></svg><span id="punchLabel">Registrar entrada</span></button>
+        </div>
+        <div id="timeline" class="timeline" aria-label="Etapas da jornada"></div>
+      </article>
+      <div class="metrics">
+        <article><span>Hoje</span><b id="todayHours">00:00</b><small>horas trabalhadas</small></article>
+        <article><span>Saldo de hoje</span><b id="todayBalance">00:00</b><small>após encerrar</small></article>
+        <article><span>No mês</span><b id="monthHours">00:00</b><small id="monthDays">0 registros</small></article>
+        <article><span>Saldo do mês</span><b id="monthBalance">00:00</b><small>trabalhado − previsto</small></article>
+      </div>
+      <div class="two">
+        <article class="card">
+          <div class="head"><div class="head-t"><svg class="ic gold" aria-hidden="true"><use href="#i-briefcase"/></svg><div><h2>Horas adicionais</h2><p>Trabalho fora da jornada</p></div></div><button id="addExtra" class="btn secondary sm" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Adicionar</span></button></div>
+          <div id="extraList" class="empty">Nenhuma hora adicional hoje.</div>
+        </article>
+        <article class="card">
+          <div class="head"><div class="head-t"><svg class="ic gold" aria-hidden="true"><use href="#i-wallet"/></svg><div><h2>Visão financeira</h2><p>Acompanhamento pessoal</p></div></div><button data-go="company" class="btn ghost sm" type="button">Configurar</button></div>
+          <div class="money"><div><span>Projetada</span><b id="projected">R$ 0,00</b></div><div><span>Faturada</span><b id="invoiced">R$ 0,00</b></div><div><span>Recebida</span><b id="received">R$ 0,00</b></div></div>
+          <div id="allocation" class="allocation"></div>
+          <small class="note">Cenário gerencial. Não representa apuração fiscal ou contábil.</small>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Registros ===== -->
+    <section id="records" class="view" aria-labelledby="pageTitle">
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="Visualização do período">
+          <button type="button" data-period="day">Dia</button><button type="button" data-period="week">Semana</button><button type="button" data-period="fortnight">Quinzena</button><button type="button" data-period="month" class="on" aria-pressed="true">Mês</button><button type="button" data-period="year">Ano</button>
+        </div>
+        <div class="stepper" role="group" aria-label="Navegar pelo período">
+          <button id="recPrev" class="icon-btn" type="button" aria-label="Período anterior"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
+          <span id="recMonthLabel" class="step-label">mês</span>
+          <button id="recNext" class="icon-btn" type="button" aria-label="Próximo período"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
+        <label class="fld">De<input id="from" type="date"></label>
+        <label class="fld">Até<input id="to" type="date"></label>
+        <label class="fld">Situação<select id="statusFilter"><option value="">Todas</option><option>Trabalhado</option><option>Parcial</option><option>Feriado</option><option>Ponto facultativo</option><option>Ausência</option><option>Folga</option></select></label>
+        <div class="seg rec-export" role="group" aria-label="Exportar período exibido">
+          <span class="seg-label"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Período</span>
+          <button id="recXlsx" type="button" aria-label="Exportar período exibido em Excel">Excel</button>
+          <button id="recCsv" type="button" aria-label="Exportar período exibido em CSV">CSV</button>
+        </div>
+      </div>
+      <div id="recordSummary" class="metrics compact"></div>
+      <article class="card table-card">
+        <div class="table-wrap"><table>
+          <thead><tr><th>Data</th><th>Dia</th><th>Entrada</th><th>Saída almoço</th><th>Retorno</th><th>Saída</th><th>Horas</th><th>Situação</th><th>Justificativa</th><th><span class="sr-only">Ações</span></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+        <div id="mobileRows" class="mobile-list"></div>
+      </article>
+    </section>
+
+    <!-- ===== Relatório mensal (layout de impressão aprovado) ===== -->
+    <section id="reports" class="view" aria-labelledby="pageTitle">
+      <div class="toolbar no-print">
+        <div class="stepper" role="group" aria-label="Competência do relatório">
+          <button id="repPrev" class="icon-btn" type="button" aria-label="Mês anterior"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
+          <select id="repMonth" aria-label="Mês"></select>
+          <input id="repYear" type="number" min="2000" max="2100" aria-label="Ano">
+          <button id="repNext" class="icon-btn" type="button" aria-label="Próximo mês"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
+        <div class="seg" role="group" aria-label="Exportar relatório">
+          <span class="seg-label"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Exportar</span>
+          <button id="reportXlsx" type="button" aria-label="Exportar relatório em Excel">Excel</button>
+          <button id="reportCsv" type="button" aria-label="Exportar relatório em CSV">CSV</button>
+        </div>
+      </div>
+      <div class="print-sheet page-one">
+        <div class="rep-head"><img src="assets/logo-rm.png" alt="Logo RM"><div><h2 id="repTitle">Controle de Horas</h2><p id="repPerson"></p></div><div><span>Total trabalhado</span><b id="repTotal">00:00</b></div></div>
+        <div id="repStats" class="rep-stats"></div>
+        <table class="report-table"><thead><tr><th>Data</th><th>Dia</th><th>Entrada</th><th>Almoço</th><th>Retorno</th><th>Saída</th><th>Horas</th><th>Situação</th><th>Justificativa</th></tr></thead><tbody id="repRows"></tbody></table>
+        <footer>Controle de Horas RM · Folha de ponto</footer>
+      </div>
+      <div class="print-sheet page-two">
+        <div class="rep-head small"><img src="assets/logo-rm.png" alt=""><div><h2>Consolidado mensal</h2><p id="consolidatedPeriod"></p></div></div>
+        <div class="consolidated">
+          <div><h3>Resumo do período</h3><div id="repSummary" class="summary"></div></div>
+          <div><h3>Distribuição</h3><div id="distribution" class="summary"></div></div>
+          <div class="occurrences"><h3>Ocorrências e justificativas</h3><div id="occurrenceList"></div></div>
+        </div>
+        <footer>Documento gerado localmente · Página consolidada · <span id="repGenerated"></span></footer>
+      </div>
+    </section>
+
+    <!-- ===== Empresa ===== -->
+    <section id="company" class="view" aria-labelledby="pageTitle">
+      <div class="two">
+        <article class="card"><em class="eyebrow">Dados básicos</em><h2>Empresa</h2>
+          <form id="companyForm" class="form">
+            <label>CNPJ da empresa<input id="cnpj" inputmode="numeric" placeholder="Digite o CNPJ da empresa aqui" autocomplete="off"><small id="cnpjState">Validação matemática offline.</small></label>
+            <label>CNAE principal<input id="cnae" placeholder="Digite o CNAE principal aqui"></label>
+            <div class="cols"><label>Categoria informada<select id="category"><option value="">Não informado</option><option>MEI</option><option>Simples Nacional</option><option>Outra</option></select></label>
+            <label>Última conferência<input id="checkedAt" type="date"></label></div>
+            <div class="row-btns"><button class="btn primary" type="submit">Salvar empresa</button><a class="btn ghost" href="https://solucoes.receita.fazenda.gov.br/servicos/cnpjreva/Cnpjreva_Solicitacao.asp" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-external"/></svg>Consultar na Receita</a></div>
+          </form>
+        </article>
+        <article class="card"><em class="eyebrow">Visão financeira</em><h2>Projeção mensal</h2>
+          <form id="financeForm" class="form">
+            <div class="cols"><label>Competência<input id="finMonth" type="month"></label>
+            <label>Modo<select id="finMode"><option value="manual">Valor projetado manual</option><option value="hourly">Horas × valor/hora</option><option value="monthly">Valor mensal</option></select></label>
+            <label>Valor hora<input id="hourRate" type="number" step="0.01" min="0"></label>
+            <label>Valor mensal/projetado<input id="monthlyValue" type="number" step="0.01" min="0"></label>
+            <label>Faturado<input id="finInvoiced" type="number" step="0.01" min="0"></label>
+            <label>Recebido<input id="finReceived" type="number" step="0.01" min="0"></label>
+            <label>Pró-labore de referência<input id="proLabore" type="number" step="0.01" min="0"></label>
+            <label>Custos mensais<input id="monthlyCosts" type="number" step="0.01" min="0"></label>
+            <label>Reserva (meses)<input id="reserveMonths" type="number" step="0.5" min="0" max="24"></label></div>
+            <div class="row-btns"><button class="btn primary" type="submit">Salvar visão</button></div>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Ajuda e links ===== -->
+    <section id="help" class="view" aria-labelledby="pageTitle">
+      <article class="help">
+        <em class="eyebrow">Central de ajuda</em><h2>Serviços oficiais e perguntas frequentes</h2>
+        <label class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="helpSearch" type="search" placeholder="Pesquisar: CNPJ, backup, feriado, PDF…" aria-label="Pesquisar ajuda"></label>
+      </article>
+      <div id="services" class="service-grid"></div>
+      <article class="card"><h2>Perguntas frequentes</h2><div id="faq"></div></article>
+    </section>
+
+    <!-- ===== Ajustes ===== -->
+    <section id="settings" class="view" aria-labelledby="pageTitle">
+      <article class="card narrow"><em class="eyebrow">Perfil e jornada</em><h2>Ajustes</h2>
+        <form id="settingsForm" class="form">
+          <div class="cols">
+            <label>Nome completo<input id="name" autocomplete="name" placeholder="Digite seu nome completo aqui"></label>
+            <label>Empresa contratante<input id="contractor" placeholder="Digite o nome da empresa contratante aqui"></label>
+            <label>Escala<select id="shift"><option value="8-17">08:00 às 17:00</option><option value="9-18">09:00 às 18:00</option><option value="custom">Personalizada</option></select></label>
+            <label>Horas previstas/dia<input id="daily" type="number" step="0.25" min="0.25" max="16"></label>
+            <label>Início<input id="start" type="time"></label>
+            <label>Fim<input id="end" type="time"></label>
+            <label>UF<input id="state" maxlength="2" placeholder="Digite a UF aqui"></label>
+            <label>Município<input id="city" placeholder="Digite o município aqui"></label>
+          </div>
+          <label class="check"><input id="weekends" type="checkbox"> Considerar sábado e domingo como dias previstos</label>
+          <label class="check"><input id="holidaysAuto" type="checkbox"> Sugerir feriados nacionais automaticamente</label>
+          <div class="row-btns"><button class="btn primary" type="submit">Salvar ajustes</button></div>
+        </form>
+      </article>
+      <article class="card narrow"><em class="eyebrow">Clientes e projetos</em><h2>Clientes</h2>
+        <p class="muted">Cadastre os clientes atendidos. O cliente padrão (★) é sugerido nas horas adicionais.</p>
+        <div class="client-add"><input id="newClient" maxlength="80" placeholder="Digite o nome do cliente ou projeto aqui" aria-label="Nome do cliente ou projeto"><button id="addClient" class="btn secondary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Adicionar</button></div>
+        <div id="clientList" class="client-list" aria-live="polite"></div>
+      </article>
+      <article class="card narrow danger-zone"><em class="eyebrow">Zona de atenção</em><h2>Restaurar padrões</h2>
+        <p class="muted">Apaga <b>todos os dados</b> desta ferramenta neste navegador e volta à configuração de fábrica. Depois, você poderá sair ou iniciar o setup novamente.</p>
+        <div class="row-btns"><button id="resetOpen" class="btn danger" type="button"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg>Restaurar padrões</button></div>
+      </article>
+    </section>
+
+    <!-- ===== Dados e backup ===== -->
+    <section id="transfer" class="view" aria-labelledby="pageTitle">
+      <div class="transfer">
+        <article class="card"><div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg></div><h2>Backup</h2><p>Use para levar os dados entre computador e celular.</p>
+          <div class="row-btns"><button id="backup" class="btn primary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Fazer backup</button><label class="btn secondary file"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>Restaurar backup<input id="restore" type="file" accept=".json,application/json"></label></div>
+        </article>
+        <article class="card"><div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg></div><h2>Importar planilha</h2><p>XLSX ou CSV com Data e Entrada/Saída. TXT não é aceito.</p>
+          <div class="row-btns"><label class="btn secondary file">Importar Excel<input id="importXlsx" type="file" accept=".xlsx"></label><label class="btn secondary file">Importar CSV<input id="importCsv" type="file" accept=".csv,text/csv"></label><button id="templateCsv" class="btn ghost" type="button">Baixar modelo CSV</button></div>
+          <div id="importResult" aria-live="polite"></div>
+        </article>
+        <article class="card"><div class="card-ic"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></div><h2>Exportar histórico</h2><p>Todos os registros e horas adicionais.</p>
+          <div class="seg" role="group" aria-label="Exportar histórico completo"><button id="allXlsx" type="button" aria-label="Exportar histórico em Excel">Excel</button><button id="allCsv" type="button" aria-label="Exportar histórico em CSV">CSV</button></div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span class="f-left">© 2026 Rafael Martiniano · <span class="version">v1.0</span></span>
+      <span class="f-mid"><i class="dot" aria-hidden="true"></i><span id="footerBackup">Backup recomendado</span></span>
+      <nav class="f-right" id="footerLinks" aria-label="Links do rodapé"></nav>
+    </footer>
+
+    <nav class="bottom" aria-label="Navegação móvel">
+      <button data-go="home" type="button"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Hoje</span></button>
+      <button data-go="records" type="button"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span>Registros</span></button>
+      <button id="mobilePunch" class="bottom-punch" type="button" aria-label="Bater ponto agora"><i><svg class="ic" aria-hidden="true"><use href="#i-punch"/></svg></i><span>Ponto</span></button>
+      <button data-go="reports" type="button"><svg class="ic" aria-hidden="true"><use href="#i-report"/></svg><span>Relatório</span></button>
+      <button data-go="more" type="button" aria-haspopup="dialog" aria-label="Mais opções"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg><span>Mais</span></button>
+    </nav>
+  </main>
+</div>
+
+<dialog id="moreSheet" class="sheet" aria-labelledby="moreTitle">
+  <div class="dialog-head"><h2 id="moreTitle">Mais opções</h2><button type="button" class="close icon-btn" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="sheet-grid">
+    <button type="button" data-go="company"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg>Empresa</button>
+    <button type="button" data-go="transfer"><svg class="ic" aria-hidden="true"><use href="#i-database"/></svg>Dados e backup</button>
+    <button type="button" data-go="settings"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Ajustes</button>
+    <button type="button" data-go="help"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg>Ajuda e links</button>
+  </div>
+</dialog>
+
+<dialog id="recordDialog" aria-labelledby="recordTitle">
+  <form id="recordForm" class="form">
+    <div class="dialog-head"><h2 id="recordTitle">Registro</h2><button type="button" class="close icon-btn" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="cols">
+      <label>Data<input id="rDate" type="date" required></label>
+      <label>Situação<select id="rStatus"><option>Trabalhado</option><option>Parcial</option><option>Feriado</option><option>Ponto facultativo</option><option>Ausência</option><option>Folga</option></select></label>
+    </div>
+    <div class="cols four">
+      <label>Entrada<input id="rIn" type="time"></label>
+      <label>Saída almoço<input id="rLunch" type="time"></label>
+      <label>Retorno<input id="rReturn" type="time"></label>
+      <label>Saída<input id="rOut" type="time"></label>
+    </div>
+    <label>Tipo de justificativa<select id="rReason"><option value="">Sem justificativa</option><optgroup label="Calendário"><option>Feriado nacional</option><option>Feriado estadual</option><option>Feriado municipal</option><option>Ponto facultativo</option><option>Recesso</option></optgroup><optgroup label="Saúde"><option>Consulta médica</option><option>Exame médico</option><option>Afastamento médico</option><option>Acompanhamento familiar</option></optgroup><optgroup label="Pessoal"><option>Ausência pessoal</option><option>Compromisso pessoal</option><option>Emergência familiar</option></optgroup><optgroup label="Trabalho"><option>Ajuste de horário</option><option>Compensação de horas</option><option>Atividade externa</option><option>Treinamento</option><option>Indisponibilidade técnica</option></optgroup><option>Outros</option></select></label>
+    <label>Detalhes<textarea id="rNote" maxlength="500" rows="2" placeholder="Ex.: nome do feriado, consulta médica com comprovante…"></textarea></label>
+    <p id="recordError" class="form-error" role="alert"></p>
+    <div class="row-btns end"><button type="button" class="btn ghost close-txt">Cancelar</button><button class="btn primary" type="submit">Salvar registro</button></div>
+  </form>
+</dialog>
+
+<dialog id="extraDialog" aria-labelledby="extraTitle">
+  <form id="extraForm" class="form">
+    <div class="dialog-head"><h2 id="extraTitle">Hora adicional</h2><button type="button" class="close icon-btn" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="cols three"><label>Data<input id="eDate" type="date"></label><label>Início<input id="eStart" type="time"></label><label>Fim<input id="eEnd" type="time"></label></div>
+    <label>Cliente/projeto<input id="eProject" list="clientOptions" autocomplete="off"></label><datalist id="clientOptions"></datalist>
+    <label class="check"><input id="eBill" type="checkbox"> Faturável</label>
+    <div class="row-btns end"><button type="button" class="btn ghost close-txt">Cancelar</button><button class="btn primary" type="submit">Salvar</button></div>
+  </form>
+</dialog>
+
+<!-- ===== Setup inicial (abre só uma vez; não pode ser fechado sem concluir) ===== -->
+<dialog id="setup" class="setup locked" aria-labelledby="setupTitle">
+  <div class="setup-wrap">
+    <aside class="setup-side">
+      <div class="setup-brand"><img src="assets/logo-rm.png" alt="Logo RM"><div><b>Controle de Horas</b><small>Controle PJ · <span class="version">v1.0</span></small></div></div>
+      <ol class="setup-steps" id="setupSteps">
+        <li data-s="1"><i>1</i><span>Quem é você</span></li>
+        <li data-s="2"><i>2</i><span>Jornada</span></li>
+        <li data-s="3"><i>3</i><span>Trabalho</span></li>
+        <li data-s="4"><i>4</i><span>Começar</span></li>
+      </ol>
+      <p class="setup-note">Seus dados ficam somente neste navegador. Nada é enviado para a internet.</p>
+    </aside>
+    <form id="setupForm" class="setup-main" novalidate>
+      <div class="setup-progress" aria-hidden="true"><span id="setupBar"></span></div>
+      <p class="setup-count" id="setupCount" aria-live="polite">Passo 1 de 4</p>
+
+      <section class="setup-step" data-step="1">
+        <em class="eyebrow">Configuração inicial</em>
+        <h2 id="setupTitle">Boas-vindas ao Controle de Horas</h2>
+        <p class="muted">Leva menos de um minuto. Tudo pode ser alterado depois em <b>Ajustes</b>.</p>
+        <label>Digite seu nome completo aqui<input id="suName" autocomplete="name" maxlength="80" placeholder="Digite seu nome completo" required></label>
+        <p class="form-error" id="suErr1" role="alert"></p>
+      </section>
+
+      <section class="setup-step" data-step="2" hidden>
+        <em class="eyebrow">Passo 2</em>
+        <h2>Sua jornada</h2>
+        <p class="muted">A escala serve para calcular horas previstas e saldo. As batidas continuam livres.</p>
+        <div class="choice" role="radiogroup" aria-label="Escala de trabalho">
+          <label><input type="radio" name="suShift" value="8-17" checked><span><b>08:00 às 17:00</b><small>1 h de almoço · 8 h/dia</small></span></label>
+          <label><input type="radio" name="suShift" value="9-18"><span><b>09:00 às 18:00</b><small>1 h de almoço · 8 h/dia</small></span></label>
+          <label><input type="radio" name="suShift" value="custom"><span><b>Personalizada</b><small>Defina início, fim e horas</small></span></label>
+        </div>
+        <div class="cols three">
+          <label>Início<input id="suStart" type="time" value="08:00"></label>
+          <label>Fim<input id="suEnd" type="time" value="17:00"></label>
+          <label>Horas previstas/dia<input id="suDaily" type="number" step="0.25" min="0.25" max="16" value="8"></label>
+        </div>
+        <label class="check"><input id="suWeekends" type="checkbox"> Considerar sábado e domingo como dias previstos</label>
+        <p class="form-error" id="suErr2" role="alert"></p>
+      </section>
+
+      <section class="setup-step" data-step="3" hidden>
+        <em class="eyebrow">Passo 3 · opcional</em>
+        <h2>Seu trabalho</h2>
+        <p class="muted">Aparece nos relatórios e nas horas adicionais. Pode deixar em branco.</p>
+        <label>Empresa contratante<input id="suContractor" maxlength="80" placeholder="Digite o nome da empresa contratante aqui"></label>
+        <label>Clientes ou projetos</label>
+        <div class="client-add"><input id="suClient" maxlength="80" placeholder="Digite o nome do cliente ou projeto aqui" aria-label="Nome do cliente ou projeto"><button id="suAddClient" class="btn secondary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Adicionar</button></div>
+        <div id="suClients" class="client-list"></div>
+        <div class="cols">
+          <label>UF<select id="suState"></select></label>
+          <label>Município<select id="suCity"></select></label>
+        </div>
+        <label class="check"><input id="suHolidays" type="checkbox" checked> Sugerir feriados nacionais automaticamente</label>
+      </section>
+
+      <section class="setup-step" data-step="4" hidden>
+        <em class="eyebrow">Último passo</em>
+        <h2>Tudo pronto</h2>
+        <dl id="suSummary" class="su-summary"></dl>
+        <p class="muted">Como você quer começar?</p>
+        <div class="choice" role="radiogroup" aria-label="Como começar">
+          <label><input type="radio" name="suStartMode" value="zero" checked><span><b>Começar do zero</b><small>Registros novos a partir de hoje</small></span></label>
+          <label><input type="radio" name="suStartMode" value="sheet"><span><b>Importar planilha</b><small>Excel (.xlsx) ou CSV de controle de ponto</small></span></label>
+          <label><input type="radio" name="suStartMode" value="backup"><span><b>Restaurar backup</b><small>Arquivo .json gerado por esta ferramenta</small></span></label>
+        </div>
+        <div id="suFileBox" class="su-file" hidden>
+          <label class="btn secondary file"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg><span id="suFileLabel">Selecionar arquivo</span><input id="suFile" type="file"></label>
+          <p id="suFileInfo" class="muted" aria-live="polite"></p>
+        </div>
+        <p class="form-error" id="suErr4" role="alert"></p>
+      </section>
+
+      <div class="setup-actions">
+        <button id="suBack" class="btn ghost" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg>Voltar</button>
+        <button id="suNext" class="btn primary" type="submit">Continuar<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<!-- ===== Restaurar padrões: confirmação ===== -->
+<dialog id="resetDialog" class="locked" aria-labelledby="resetTitle">
+  <form id="resetForm" class="form">
+    <div class="dialog-head"><h2 id="resetTitle"><svg class="ic warn-ic" aria-hidden="true"><use href="#i-alert"/></svg>Restaurar padrões</h2><button type="button" class="close icon-btn" aria-label="Cancelar"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <p class="reset-lead"><b>Todos os dados serão apagados permanentemente deste navegador.</b> Esta ação não pode ser desfeita.</p>
+    <ul class="reset-list">
+      <li>Registros de ponto e justificativas (<span id="resetCount">0</span>)</li>
+      <li>Horas adicionais</li>
+      <li>Clientes, empresa, CNPJ e visão financeira</li>
+      <li>Ajustes, escala e preferências (tema e menu)</li>
+    </ul>
+    <p class="muted">Arquivos já salvos no computador (PDF, Excel, CSV e backups) não são afetados.</p>
+    <div class="row-btns"><button id="resetBackup" class="btn secondary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Fazer backup antes</button></div>
+    <label><span>Digite <b>APAGAR</b> para confirmar</span><input id="resetConfirm" autocomplete="off" spellcheck="false" aria-describedby="resetTitle"></label>
+    <div class="row-btns end"><button type="button" class="btn ghost close-txt">Cancelar</button><button id="resetGo" class="btn danger" type="submit" disabled>Apagar todos os dados</button></div>
+  </form>
+</dialog>
+
+<dialog id="resetDone" class="locked" aria-labelledby="resetDoneTitle">
+  <div class="done-box">
+    <div class="done-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
+    <h2 id="resetDoneTitle">Dados apagados</h2>
+    <p class="muted">A ferramenta voltou aos padrões de fábrica. Se você sair agora, o setup inicial será aberto automaticamente na próxima vez.</p>
+    <div class="row-btns center"><button id="resetExit" class="btn secondary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-logout"/></svg>Sair</button><button id="resetSetup" class="btn primary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg>Iniciar setup</button></div>
+  </div>
+</dialog>
+
+<dialog id="byeScreen" class="setup locked" aria-labelledby="byeTitle">
+  <div class="bye">
+    <img src="assets/logo-rm.png" alt="Logo RM">
+    <h2 id="byeTitle">Sessão encerrada</h2>
+    <p>Você já pode fechar esta janela. Na próxima abertura, o <b>setup inicial</b> será iniciado automaticamente.</p>
+    <button id="byeSetup" class="btn primary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg>Iniciar setup agora</button>
+  </div>
+</dialog>
+
+<script src="js/vendor/jszip.min.js"></script>
+<script src="js/logo.js"></script>
+<script src="js/locations.js"></script>
+<script src="js/excel.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

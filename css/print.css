@@ -1,0 +1,27 @@
+/* Impressão do relatório mensal: sempre 2 páginas A4 paisagem (folha de ponto + consolidado). */
+@page{size:A4 landscape;margin:8mm}
+*,*::before,*::after{animation:none!important;transition:none!important}
+html,body{background:#fff!important;color:#111!important;padding:0!important}
+aside,header.topbar,.no-print,.app-footer,.bottom,#toast,dialog,.skip{display:none!important}
+.shell{display:block}
+main{display:block;min-height:0}
+.view{display:none!important;padding:0!important;opacity:1!important;transform:none!important;max-width:none}
+.view#reports{display:block!important}
+.print-sheet{display:block!important;box-shadow:none;border:0;border-radius:0;padding:0;margin:0;color:#111;min-height:0;background:#fff;overflow:visible}
+.print-sheet .report-table{min-width:0}
+.page-one{height:194mm;max-height:194mm;break-after:page;page-break-after:always;overflow:hidden}
+.page-two{break-before:page;page-break-before:always}
+.report-table{font-size:6.8pt}
+.report-table th,.report-table td{padding:2px 3px}
+.report-table tr{break-inside:avoid}
+.rep-head{padding-bottom:8px}
+.rep-head img{width:42px;height:42px}
+.rep-stats{grid-template-columns:repeat(6,1fr);margin:5px 0}
+.rep-stats div{padding:4px}
+.rep-stats b{font-size:12px}
+.print-sheet footer{position:relative;margin-top:4px}
+.consolidated{grid-template-columns:1fr 1fr;gap:12px}
+.summary,.occurrence{font-size:9pt}
+.summary div{padding:4px 6px}
+.missing{font-size:8.5pt}
+.rep-head,.rep-stats,.rep-stats div,.report-table th,.summary{-webkit-print-color-adjust:exact;print-color-adjust:exact}
