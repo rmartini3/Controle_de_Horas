@@ -1,6 +1,6 @@
 # Controle de Horas RM
 
-Aplicação pessoal para registrar e consultar horas de trabalho. Funciona localmente no navegador, sem servidor, conta ou sincronização. O projeto não traz registros nem perfil pré-preenchidos. Em um perfil de navegador sem configuração anterior, o setup inicial é exibido automaticamente.
+Ferramenta gratuita para controle individual de horas de trabalho por profissionais PJ. Funciona localmente no navegador, sem servidor, conta ou sincronização. O projeto não traz registros nem perfil pré-preenchidos. Em um perfil de navegador sem configuração anterior, o setup inicial é exibido automaticamente.
 
 > **Uso individual e local.** Os dados ficam no armazenamento do navegador deste computador e não são enviados pelo aplicativo. Esse armazenamento não é criptografado pelo app; use um perfil do Windows/navegador protegido e faça backups em local seguro.
 
